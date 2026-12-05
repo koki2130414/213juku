@@ -1764,3 +1764,18 @@ section[id], header[id], div[id]{ scroll-margin-top:96px; }
 }
 .nav-menu-dropdown a.is-login:hover{ background:#08587F; color:var(--white); }
 .nav-menu-dropdown a.is-login:focus-visible{ outline:3px solid var(--sr-blue); outline-offset:2px; }
+
+/* =====================================================================
+   33. よくある質問ページ
+   ---------------------------------------------------------------------
+   質問を見出し（h2）として並べる。AI検索や音声検索は「質問と答え」の形を
+   そのまま引用するため、装飾で畳まず、最初から全文が見える形にしている。
+   ===================================================================== */
+.faq-list{ display:grid; gap:16px; }
+@media (min-width:860px){ .faq-list{ grid-template-columns:1fr 1fr; } }
+.faq-q{
+  font-family:'Shippori Mincho',serif;
+  font-size:17px; line-height:1.7; color:var(--navy);
+  margin:0 0 10px;
+}
+#faq .value-item{ align-content:start; }
