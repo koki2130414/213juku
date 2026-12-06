@@ -1779,3 +1779,36 @@ section[id], header[id], div[id]{ scroll-margin-top:96px; }
   margin:0 0 10px;
 }
 #faq .value-item{ align-content:start; }
+
+/* =====================================================================
+   34. トップページのお知らせ（1行）
+   ---------------------------------------------------------------------
+   流れる帯のすぐ下に置く、控えめな1行の告知。
+   見出しの邪魔をしないよう、背景はクリーム、文字は本文と同じ大きさ。
+   ===================================================================== */
+.topnotice{
+  background:var(--cream);
+  border-bottom:1px solid var(--cream-2);
+}
+.topnotice-inner{
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px;
+  padding-top:14px; padding-bottom:14px;
+}
+.topnotice-tag{
+  flex:none; font-size:11.5px; letter-spacing:.12em; font-weight:700;
+  color:var(--white); background:var(--sr-orange-deep);
+  padding:5px 12px; border-radius:999px;
+}
+.topnotice-text{
+  margin:0; flex:1 1 320px; min-width:0;
+  font-size:14px; line-height:1.9; color:var(--ink);
+}
+.topnotice-text strong{ color:var(--navy); }
+.topnotice-link{
+  flex:none; font-size:13px; color:var(--sr-blue-deep); text-decoration:underline;
+  padding:6px 0;
+}
+@media (max-width:640px){
+  .topnotice-inner{ gap:8px 12px; }
+  .topnotice-text{ font-size:13.5px; flex-basis:100%; }
+}
