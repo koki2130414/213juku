@@ -1781,39 +1781,69 @@ section[id], header[id], div[id]{ scroll-margin-top:96px; }
 #faq .value-item{ align-content:start; }
 
 /* =====================================================================
-   34. トップページのお知らせ
+   34. トップページのお知らせ（新しい順に2件）
    ---------------------------------------------------------------------
-   ファーストビューの直前に置く、1件だけの告知。
-   見出しより先に目に入る位置なので、色はクリーム＋オレンジに抑え、
-   高さも最小限にして、ファーストビューを押し下げすぎないようにする。
+   ファーストビューの直前に置く。1件ずつがリンクなので、
+   指で押す的が広い。パソコンは横2列、スマホは縦2段。
    ===================================================================== */
 .topnews{
   background:linear-gradient(135deg, var(--cream) 0%, var(--cream-2) 100%);
   border-top:1px solid rgba(143,85,0,.14);
   border-bottom:1px solid rgba(143,85,0,.14);
 }
-.topnews-inner{
-  display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px;
-  padding-top:18px; padding-bottom:18px;
+.topnews-list{
+  display:grid; gap:10px 24px;
+  padding-top:16px; padding-bottom:16px;
 }
-.topnews-head{ display:flex; align-items:center; gap:10px; flex:none; }
+@media (min-width:900px){ .topnews-list{ grid-template-columns:1fr 1fr; } }
+
+.topnews-item{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:start; gap:4px 14px;
+  padding:10px 12px; border-radius:var(--r-md);
+  text-decoration:none; color:var(--ink);
+  transition:background .2s var(--ease);
+}
+@media (hover:hover){ .topnews-item:hover{ background:rgba(255,255,255,.65); } }
+.topnews-item:focus-visible{ outline:3px solid var(--sr-orange-deep); outline-offset:2px; }
+
+.topnews-meta{ display:flex; align-items:center; gap:9px; flex:none; }
 .topnews-tag{
-  font-size:11.5px; letter-spacing:.18em; font-weight:700;
+  font-size:11px; letter-spacing:.16em; font-weight:700;
   color:var(--white); background:var(--sr-orange-deep);
-  padding:6px 14px; border-radius:999px;
+  padding:5px 12px; border-radius:999px; white-space:nowrap;
 }
-.topnews-date{ font-size:13px; color:var(--sr-orange-deep); letter-spacing:.06em; }
+.topnews-date{ font-size:12.5px; color:var(--sr-orange-deep); letter-spacing:.06em; white-space:nowrap; }
 .topnews-text{
-  margin:0; flex:1 1 300px; min-width:0;
-  font-size:15.5px; line-height:1.85; color:var(--ink);
+  min-width:0; font-size:14.5px; line-height:1.85; color:var(--ink);
 }
 .topnews-text strong{ color:var(--navy); font-weight:700; }
-.topnews-btn{
-  flex:none; padding:11px 24px; font-size:13.5px;
+.topnews-arrow{ flex:none; color:var(--sr-orange-deep); font-size:14px; padding-top:2px; }
+
+@media (max-width:899px){
+  .topnews-item{ grid-template-columns:1fr auto; }
+  .topnews-meta{ grid-column:1 / -1; }
+}
+@media (max-width:420px){
+  .topnews-text{ font-size:14px; }
 }
 
-@media (max-width:860px){
-  .topnews-inner{ padding-top:16px; padding-bottom:16px; gap:10px 14px; }
-  .topnews-text{ flex-basis:100%; font-size:14.5px; }
-  .topnews-btn{ width:100%; text-align:center; justify-content:center; }
+/* =====================================================================
+   35. お知らせの中に並べる写真
+   ---------------------------------------------------------------------
+   記事の本文の下に、補足の写真を2枚並べる。
+   狭い画面では縦に積む。
+   ===================================================================== */
+.news-gallery{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px;
+}
+.news-gallery figure{
+  margin:0; border:var(--bd-soft); border-radius:var(--r-md);
+  overflow:hidden; background:var(--white); min-width:0;
+}
+.news-gallery img{ display:block; width:100%; height:auto; }
+.news-gallery figcaption{
+  padding:9px 12px; font-size:12.5px; color:var(--ink-soft);
+}
+@media (max-width:560px){
+  .news-gallery{ grid-template-columns:1fr; }
 }
