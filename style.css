@@ -1847,3 +1847,97 @@ section[id], header[id], div[id]{ scroll-margin-top:96px; }
 @media (max-width:560px){
   .news-gallery{ grid-template-columns:1fr; }
 }
+
+/* =====================================================================
+   36. コラム（一覧と記事）
+   ---------------------------------------------------------------------
+   一覧はカードを並べ、記事は1カラムの読みもの用レイアウトにする。
+   新しい記事を足すときは、make_column.py の ARTICLES に追記する。
+   ===================================================================== */
+.column-list{
+  display:grid; gap:18px; margin:0 auto;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 420px));
+  justify-content:center;
+}
+.column-card{
+  display:block; padding:26px 24px 22px; border-radius:var(--r-md);
+  background:var(--white); border:var(--bd-soft); border-top:3px solid var(--sky);
+  text-decoration:none; color:inherit; min-width:0;
+  transition:box-shadow .25s ease, transform .25s ease;
+}
+@media (hover:hover){
+  .column-card:hover{ box-shadow:0 14px 34px rgba(6,43,69,.12); transform:translateY(-2px); }
+}
+.column-card:focus-visible{ outline:3px solid var(--sky-deep); outline-offset:3px; }
+.column-date{
+  display:block; font-size:12.5px; letter-spacing:.12em; color:var(--ink-soft); margin-bottom:10px;
+}
+.column-card-title{
+  font-family:'Shippori Mincho',serif; font-size:19px; line-height:1.55;
+  color:var(--navy); margin:0 0 10px;
+}
+.column-card p{ font-size:13.5px; color:var(--ink-soft); margin:0 0 14px; }
+.column-more{ font-size:13px; color:var(--sr-blue-deep); }
+
+/* --- 記事本文 -------------------------------------------------------- */
+.article{
+  max-width:720px; margin:0 auto; padding:34px 28px 38px;
+  background:var(--white); border:var(--bd-soft); border-radius:var(--r-lg);
+}
+.article h1{
+  font-size:26px; line-height:1.5; color:var(--navy); margin:0 0 20px;
+}
+.article h2{
+  font-size:18px; line-height:1.6; color:var(--navy);
+  font-family:'Shippori Mincho',serif;
+  margin:34px 0 12px; padding-left:12px; border-left:4px solid var(--sky);
+}
+.article p{ font-size:15px; line-height:2; color:var(--ink-soft); margin:0 0 16px; }
+.article-lead{
+  font-size:15.5px; line-height:2; color:var(--ink);
+  padding:16px 18px; background:var(--sky-pale); border-radius:var(--r-md); margin-bottom:8px;
+}
+.article ul{ margin:0 0 16px; padding-left:1.2em; }
+.article li{ font-size:15px; line-height:1.95; color:var(--ink-soft); margin-bottom:6px; }
+@media (max-width:560px){
+  .article{ padding:26px 18px 30px; }
+  .article h1{ font-size:22px; }
+  .article p, .article li{ font-size:14.5px; }
+}
+
+/* =====================================================================
+   37. メニューを見出しでまとめる
+   ---------------------------------------------------------------------
+   項目数が多いので、4つの見出し（塾について／学ぶ内容／メンタル指導／
+   通う前に）でグループに分け、広い画面では2列に流す。
+   項目を足すときは make_nav.py の GROUPS に追記する。
+   ===================================================================== */
+.nav-menu-dropdown{
+  width:min(680px, 88vw);
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:0 22px; align-items:start; padding:16px 18px 18px;
+  max-height:min(84vh, 780px);
+}
+.nav-menu-dropdown > .nav-span{ grid-column:1 / -1; }
+.nav-menu-dropdown .nav-group{ min-width:0; }
+.nav-group-title{
+  margin:12px 0 2px; padding:0 10px;
+  font-size:11px; letter-spacing:.18em; color:var(--sr-blue-deep);
+  font-weight:700;
+}
+.nav-top-row{
+  display:flex; flex-wrap:wrap; gap:6px;
+  padding-bottom:10px; margin-bottom:0;
+  border-bottom:1px solid var(--sky-pale-2);
+}
+.nav-top-row a{ flex:1 1 auto; text-align:center; }
+.nav-related{
+  margin-top:10px; padding-top:8px; border-top:1px solid var(--sky-pale-2);
+}
+.nav-related .nav-group-title{ margin-top:0; }
+.nav-menu-dropdown a{ padding:7px 10px; font-size:13px; }
+@media (max-width:640px){
+  .nav-menu-dropdown{ grid-template-columns:1fr; gap:0; max-height:calc(100dvh - 96px); }
+  .nav-menu-dropdown a{ padding:8px 10px; }
+  .nav-group-title{ margin-top:12px; }
+}

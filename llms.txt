@@ -45,6 +45,8 @@ SBT（スーパーブレイントレーニング）は、気持ちの整え方�
 - [塾長あいさつ・講師紹介](https://213juku.com/teachers.html)
 - [教室の様子](https://213juku.com/facility.html)
 - [アクセス](https://213juku.com/access.html): 地図と所在地
+- [通塾エリア](https://213juku.com/area.html): 通っている地域、教室の場所、近隣の高校への進学先
+- [コラム](https://213juku.com/column.html): 学び方についての記事
 - [お問い合わせ](https://213juku.com/contact.html): 無料体験の申し込み、電話、公式LINE、メール
 
 ## 関連する事業（同じ家族が運営）
