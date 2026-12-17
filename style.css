@@ -1637,7 +1637,7 @@ html.js .marquee-photos .marquee-track{ animation-duration:72s; }
   max-width:980px;
 }
 @media (min-width:768px){
-  .family-sites{ grid-template-columns:repeat(3,1fr); }
+  .family-sites{ grid-template-columns:repeat(2,1fr); }
 }
 .family-site{
   display:block;
