@@ -1941,3 +1941,63 @@ section[id], header[id], div[id]{ scroll-margin-top:96px; }
   .nav-menu-dropdown a{ padding:8px 10px; }
   .nav-group-title{ margin-top:12px; }
 }
+
+/* =====================================================================
+   38. AIコースの案内（ai-course.html）
+   ---------------------------------------------------------------------
+   告知文をゆったり読ませるための、幅を絞った本文と見出し調の合言葉。
+   ===================================================================== */
+.ai-copy{
+  max-width:620px; margin:0 auto;
+  padding:30px 28px; background:var(--white);
+  border:var(--bd-soft); border-left:4px solid var(--sky); border-radius:var(--r-md);
+}
+.ai-copy p{
+  font-size:16px; line-height:2.1; color:var(--ink); margin:0 0 18px;
+}
+.ai-copy p:last-child{ margin-bottom:0; }
+.ai-tagline{
+  text-align:center; margin:34px auto 0; max-width:620px;
+  font-size:26px; line-height:1.7; color:var(--navy); letter-spacing:.06em;
+}
+.ai-closing{
+  text-align:center; margin:12px auto 0; max-width:620px;
+  font-size:14.5px; color:var(--ink-soft);
+}
+@media (max-width:560px){
+  .ai-copy{ padding:24px 20px; }
+  .ai-copy p{ font-size:15px; line-height:2; }
+  .ai-tagline{ font-size:21px; }
+}
+
+/* =====================================================================
+   39. トップの動画（宇宙から教室へのズーム）
+   ---------------------------------------------------------------------
+   16:9のまま切り取らずに置く。最後のロゴの下に「栃木県下野市」の文字が
+   入るため、高さで切ると文字が欠ける。広い画面では幅で高さを抑える。
+   動きを減らす設定のときは、動画のかわりに最後のロゴの静止画を出す。
+   ===================================================================== */
+.hero-video{
+  width:100%; max-width:1180px; background:#000; line-height:0;
+  /* 固定ナビに隠れないよう、ナビの高さ分だけ上に余白をとる
+     （ナビの高さは 881px を境に 88px / 72px、360px以下では2段で130px） */
+  margin:94px auto 0;
+}
+.hero-video-el,
+.hero-video-still{ display:block; width:100%; height:auto; }
+.hero-video-still{ display:none; }
+/* 動画が先頭になったので、写真の帯はナビ分の余白を持たなくてよい */
+.hero-video + .marquee-photos{ padding-top:26px; }
+@media (min-width:900px){
+  .hero-video{ border-radius:var(--r-lg); overflow:hidden; }
+}
+@media (max-width:880px){
+  .hero-video{ margin-top:80px; }
+}
+@media (max-width:360px){
+  .hero-video{ margin-top:144px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-video-el{ display:none; }
+  .hero-video-still{ display:block; }
+}

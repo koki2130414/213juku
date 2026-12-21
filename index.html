@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'sha256-X9gd1iZe+10vgWE/opWLhEFxF1RJtJeHcO3giRZIuho=' 'sha256-cOeNNO7HHTAsUVZZgu5exr+Lz3pUW31Os5l9SdAUvEY=' 'sha256-mpVKalMrUqmqkBNMfyFjPe5B3nl888P4eu+jjsFzXfQ=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com; manifest-src 'self'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'sha256-X9gd1iZe+10vgWE/opWLhEFxF1RJtJeHcO3giRZIuho=' 'sha256-cOeNNO7HHTAsUVZZgu5exr+Lz3pUW31Os5l9SdAUvEY=' 'sha256-mpVKalMrUqmqkBNMfyFjPe5B3nl888P4eu+jjsFzXfQ=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.google.com; manifest-src 'self'; media-src 'self'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Google tag (gtag.js) -->
@@ -159,6 +159,15 @@ if(l.sheet){a();}else{l.addEventListener('load',a,{once:true});}})();</script>
         "itemListElement": [
           {
             "@type": "Course",
+            "name": "AIある学習（AIコース）",
+            "description": "「知りたい」という気持ちを出発点に、AIとともに調べ、確かめていく学びです。小学生・中学生・高校生・大学生・社会人が対象です。内容と開講時期は準備中です。",
+            "provider": {
+              "@id": "https://213juku.com/#organization"
+            },
+            "inLanguage": "ja"
+          },
+          {
+            "@type": "Course",
             "name": "すららコース",
             "description": "無学年式のAI教材「すらら」で、英語・数学・国語・理科・社会の5教科を学びます。つまずいた単元まで戻って学び直せます。",
             "provider": {
@@ -285,6 +294,7 @@ if(l.sheet){a();}else{l.addEventListener('load',a,{once:true});}})();</script>
           <div class="nav-group">
             <p class="nav-group-title">学ぶ内容</p>
             <a href="courses.html#courses">コース案内</a>
+            <a href="ai-course.html#ai-course">AIある学習（AIコース）</a>
             <a href="#surala">AI教材「すらら」</a>
             <a href="#grades">学年別の学び方</a>
             <a href="math-program.html#math-program">中学数学プログラム</a>
@@ -319,6 +329,19 @@ if(l.sheet){a();}else{l.addEventListener('load',a,{once:true});}})();</script>
     <a class="nav-cta" href="https://forms.gle/a9BVAYhMRtRzPnXz8" target="_blank" rel="noopener noreferrer">無料体験授業</a>
   </div>
 </nav>
+
+<!-- トップの動画：宇宙から下野市の教室までズームしてロゴで終わる。
+     差し替えるときは /niimi-earth-zoom.mp4 と img/hero-poster.webp（1コマ目）
+     img/hero-still.webp（最後のロゴ）の3つを入れ替える。
+     動きを減らす設定の端末では、動画を出さずに静止画を見せる。 -->
+<div class="hero-video">
+  <video class="hero-video-el" width="1280" height="720" autoplay muted playsinline preload="metadata"
+         poster="/img/hero-poster.webp" aria-label="宇宙から栃木県下野市のにいみ塾までズームする映像">
+    <source src="/niimi-earth-zoom.mp4" type="video/mp4">
+  </video>
+  <img class="hero-video-still" width="1280" height="720" src="/img/hero-still.webp"
+       alt="にいみ塾のロゴと「栃木県下野市」の文字" decoding="async">
+</div>
 
 <!-- 教室と学習のようす：横に流れる写真ギャラリー。
      読み上げ用は1組だけ。2組目は切れ目なく流すための複製で、
@@ -441,14 +464,14 @@ if(l.sheet){a();}else{l.addEventListener('load',a,{once:true});}})();</script>
 <!-- お知らせ（新しい順に2件。差し替えるときはこの中の日付と本文を書き換える） -->
 <aside class="topnews" aria-label="お知らせ">
   <div class="wrap topnews-list">
-    <a class="topnews-item" href="news.html#news">
-      <span class="topnews-meta"><span class="topnews-tag">NEWS</span><span class="topnews-date en">2026.12.10</span></span>
-      <span class="topnews-text">にいみ塾に<strong>「にいみカフェ」</strong>が誕生しました。塾生とご家族は無料でご飲食いただけます。</span>
+    <a class="topnews-item" href="ai-course.html#ai-course">
+      <span class="topnews-meta"><span class="topnews-tag">NEWS</span><span class="topnews-date en">2026.12.20</span></span>
+      <span class="topnews-text">新しい教育プログラム<strong>「AIある学習（AIコース）」</strong>が誕生します。</span>
       <span class="topnews-arrow" aria-hidden="true">→</span>
     </a>
     <a class="topnews-item" href="news.html#news">
-      <span class="topnews-meta"><span class="topnews-tag">NEWS</span><span class="topnews-date en">2026.12.04</span></span>
-      <span class="topnews-text">オンライン指導を行っている<strong>岸 陽空選手</strong>が、侍ジャパン ユースBaseball5代表に選出されました。</span>
+      <span class="topnews-meta"><span class="topnews-tag">NEWS</span><span class="topnews-date en">2026.12.10</span></span>
+      <span class="topnews-text">にいみ塾に<strong>「にいみカフェ」</strong>が誕生しました。塾生とご家族は無料でご飲食いただけます。</span>
       <span class="topnews-arrow" aria-hidden="true">→</span>
     </a>
   </div>
@@ -1183,6 +1206,7 @@ if(l.sheet){a();}else{l.addEventListener('load',a,{once:true});}})();</script>
           <li><a href="results.html#results">合格実績</a></li>
           <li><a href="typing.html#typing">タイピング技能検定</a></li>
           <li><a href="courses.html#courses">コース案内</a></li>
+          <li><a href="ai-course.html#ai-course">AIある学習（AIコース）</a></li>
           <li><a href="ippo.html#ippo">IPPO提携</a></li>
           <li><a href="sbt-athlete.html#sbt-athlete">SBT TOPアスリート講座</a></li>
           <li><a href="sbt-license.html#sbt-license">SBT資格講座実績</a></li>

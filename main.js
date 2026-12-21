@@ -174,6 +174,18 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => setState(!mq.classList.contains('is-paused')));
   });
 
+  // --- トップの動画：動きを減らす設定なら読み込ませない -----------------
+  // CSSでも静止画に差し替えているが、非表示のまま通信だけ発生するのを防ぐ。
+  const heroVideo = document.querySelector('.hero-video-el');
+  if (heroVideo && prefersReducedMotion) {
+    heroVideo.pause();
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.removeAttribute('src');
+    heroVideo.querySelectorAll('source').forEach(el => el.remove());
+    heroVideo.load();
+    heroVideo.remove();
+  }
+
   // お問い合わせはすべて Google フォーム・公式LINE・電話で受け付けており、
   // サイト内に <form> は存在しない。以前ここにあったデモ用の送信ハンドラは、
   // 実際には何も送信しないまま「送信しました」と表示する作りだったため削除した。
